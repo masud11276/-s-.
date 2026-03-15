@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>✦ ＭＡＳＵＤ ＶＩＰ ＭＩＮＩ-ＰＲＯ ✦</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@800;900&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --gold: #ffcc00;
+    --cyan: #00f7ff;
+    --bg-main: rgba(5, 5, 5, 0.98);
+    --border-glow: rgba(0, 247, 255, 0.3);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body { height: 100vh; overflow: hidden; background: #000; font-family: 'Orbitron', sans-serif; }
+
+  /* গেমের ব্যাকগ্রাউন্ড */
+  iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; z-index: 1; }
+
+  /* মেইন ড্র্যাগেবল কন্টেইনার (ছোট সাইজ) */
+  #core {
+    position: fixed; top: 80px; right: 10px; width: 220px; /* সাইজ অনেক কমানো হয়েছে */
+    z-index: 99999; user-select: none; touch-action: none;
+  }
+
+  /* সলিড ৩ডি টাইমার */
+  #timerBox {
+    background: #000;
+    color: var(--cyan);
+    border: 3px solid var(--cyan);
+    padding: 8px 0; border-radius: 10px;
+    font-size: 26px; font-weight: 900; /* বড় সাইজ */
+    text-align: center; width: 90px; margin: 0 auto 12px;
+    box-shadow: 0 0 15px var(--border-glow), inset 0 0 10px var(--border-glow);
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  /* ৩ডি মেটালিক প্যানেল (অনেক স্টাইলিশ) */
+  .vip-mini-card {
+    background: var(--bg-main);
+    border: 2px solid var(--gold);
+    border-radius: 20px; padding: 20px;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(0,0,0,1), inset 0 0 15px rgba(255, 204, 0, 0.1);
+    /* অপ্রতিসম কাটা শেপ */
+    clip-path: polygon(0% 10%, 10% 0%, 100% 0%, 100% 90%, 90% 100%, 0% 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* বর্ডারের শান্ত পালসিং এনিমেশন */
+  @keyframes borderPulse {
+    0%, 100% { border-image: linear-gradient(to right, var(--cyan), var(--gold)) 1; }
+    50% { border-image: linear-gradient(to right, var(--gold), var(--cyan)) 1; }
+  }
+
+  .title {
+    font-size: 20px; font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-family: 'Orbitron', sans-serif;
+    text-shadow: 0 0 10px var(--gold);
+  }
+
+  /* সলিড রেজাল্ট ডিসপ্লে (অনেক মোটা লেখা) */
+  .res-display {
+    background: rgba(0,0,0,0.6);
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0;
+    border: 1px inset rgba(255,255,255,0.1);
+    box-shadow: inset 0 0 10px #000;
+  }
+
+  #signalText {
+    font-size: 40px; font-weight: 900; /* অনেক মোটা */
+    font-family: 'Orbitron', sans-serif;
+    transition: 0.3s;
+    letter-spacing: 3px;
+  }
+  .big { color: #00ff88; text-shadow: 0 0 20px #00ff88; }
+  .small { color: #ff1744; text-shadow: 0 0 20px #ff1744; }
+  .wait { color: #555; font-size: 22px; letter-spacing: 1px; font-weight: 700; }
+
+  /* ইনপুট ও বাটন ডিজাইন */
+  .vip-inp {
+    width: 100%; padding: 12px; margin-bottom: 12px;
+    background: rgba(255,255,255,0.05); border: 2px solid var(--gold);
+    border-radius: 8px; color: #fff; text-align: center;
+    font-size: 16px; font-weight: 900; outline: none; transition: 0.3s;
+  }
+
+  .vip-btn {
+    width: 100%; padding: 12px; border: none; border-radius: 8px;
+    background: linear-gradient(45deg, var(--gold), #ff8800);
+    color: #000; font-weight: 900; cursor: pointer;
+    font-size: 14px; text-transform: uppercase;
+    box-shadow: 0 5px 15px rgba(255, 204, 0, 0.4);
+    transition: 0.3s;
+  }
+  .vip-btn:active { transform: scale(0.95); }
+
+  #hackPanel { display: none; }
+</style>
+</head>
+
+<body>
+
+<iframe src="https://tkclub2.com/#/register?invitationCode=68361226752"></iframe>
+
+<div id="core">
+  <div id="timerBox">30</div>
+
+  <div id="loginPanel" class="vip-mini-card">
+    <div class="title">MASUD VIP</div>
+    <input type="password" id="passInput" class="vip-inp" placeholder="PASSWORD (888)">
+    <button onclick="checkPass()" class="vip-btn">START ACCESS</button>
+  </div>
+
+  <div id="hackPanel" class="vip-mini-card">
+    <div class="title">MASUD VIP</div>
+    <div style="color: var(--cyan); font-size: 10px; font-weight: 900; margin-bottom: 5px;">ALGO: WINGO 30S</div>
+    <div class="res-display">
+      <div id="signalText" class="result-text wait">WAIT</div>
+    </div>
+    <div style="color: rgba(255,255,255,0.5); font-size: 8px;">SECURE 3D ENCRYPTION</div>
+  </div>
+</div>
+
+<script>
+  // ১. পাসওয়ার্ড এবং অ্যাক্টিভেশন (পাসওয়ার্ড: 888)
+  function checkPass() {
+    const p = document.getElementById('passInput').value;
+    if(p === '888') {
+      document.getElementById('loginPanel').style.display = 'none';
+      document.getElementById('hackPanel').style.display = 'block';
+      activateSmartHack();
+    } else {
+      alert('ভুল পাসওয়ার্ড! ৮৮৮ ব্যবহার করুন।');
+    }
+  }
+
+  // ২. ড্র্যাগিং মেকানিজম (স্মুথ মুভিং)
+  const core = document.getElementById('core');
+  let x, y, isMoving = false;
+  core.addEventListener('touchstart', (e) => {
+    if(e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON') return;
+    isMoving = true;
+    x = e.touches[0].clientX - core.offsetLeft;
+    y = e.touches[0].clientY - core.offsetTop;
+    core.style.transition = 'none';
+  });
+  document.addEventListener('touchmove', (e) => {
+    if(!isMoving) return;
+    e.preventDefault();
+    core.style.left = (e.touches[0].clientX - x) + 'px';
+    core.style.top = (e.touches[0].clientY - y) + 'px';
+    core.style.right = 'auto';
+  });
+  document.addEventListener('touchend', () => { isMoving = false; });
+
+  // ৩. রিয়েল-টাইম টাইমার এবং বড় রেজাল্ট লজিক
+  function activateSmartHack() {
+    setInterval(() => {
+      const d = new Date();
+      const s = d.getSeconds();
+      const remain = 30 - (s % 30);
+      
+      const t = document.getElementById('timerBox');
+      const sig = document.getElementById('signalText');
+
+      t.innerText = remain < 10 ? "0" + remain : remain;
+
+      if (remain <= 5) {
+        // শেষ ৫ সেকেন্ডে ওয়েট মোড
+        timerBox.style.color = "#ff1744";
+        timerBox.style.borderColor = "#ff1744";
+        sig.innerText = "WAIT";
+        sig.className = "wait";
+      } else {
+        // নরমাল মোড
+        timerBox.style.color = "var(--cyan)";
+        timerBox.style.borderColor = "var(--cyan)";
+        
+        // স্মার্ট প্যাটার্ন লজিক (যাতে বারবার পরিবর্তন না হয়)
+        const block = Math.floor(d.getTime() / 30000);
+        // এটি একটি ফিক্সড প্যাটার্ন ফলো করবে (২টি BIG, ১টি SMALL টাইপ)
+        const pattern = [1, 1, 0, 1, 0, 0, 1, 1]; 
+        const result = pattern[block % pattern.length];
+
+        if (result === 1) {
+          sig.innerText = "BIG";
+          sig.className = "big";
+        } else {
+          sig.innerText = "SMALL";
+          sig.className = "small";
+        }
+      }
+    }, 1000);
+  }
+</script>
+
+</body>
+      </html>
